@@ -1,5 +1,4 @@
 import org.gradle.internal.classpath.Instrumented.systemProperty
-import org.springframework.boot.gradle.tasks.bundling.BootJar
 
 plugins {
   id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
