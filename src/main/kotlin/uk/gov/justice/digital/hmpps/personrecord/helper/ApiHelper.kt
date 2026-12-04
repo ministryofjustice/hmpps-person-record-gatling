@@ -43,6 +43,7 @@ object ApiHelper {
     http("GET Prison image")
       .get(AppConfig.uriGetPrisonImage)
       .header("Authorization", "Bearer #{sharedToken}")
+      .header("Accept", "image/jpeg")
       .check(
         status().shouldBe(200),
         header("Content-Type").`is`("image/jpeg"),
