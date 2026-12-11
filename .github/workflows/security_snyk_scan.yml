@@ -18,7 +18,9 @@ jobs:
       subproject: ''
       severity: 'HIGH,CRITICAL'
       scan_type: 'fs' # or 'image'
-      location: '.'
+      # Use an absolute path so the shared scan script can invoke gradlew reliably
+      # during its Gradle preflight when scan_type is fs.
+      location: ${{ github.workspace }}
       slack_include_summary: true
       snyk_policy_path: '' # Optional path to a custom Snyk policy file
     secrets:
