@@ -19,8 +19,8 @@ dependencies {
   implementation("io.gatling.highcharts:gatling-charts-highcharts:3.16.1")
   implementation("ch.qos.logback:logback-classic:$logbackVersion")
   implementation("ch.qos.logback:logback-core:$logbackVersion")
-  implementation("io.netty:netty-codec-http2:4.2.21.Final")
-  implementation("io.netty:netty-handler:4.2.21.Final")
+  implementation("io.netty:netty-codec-http2:4.2.22.Final")
+  implementation("io.netty:netty-handler:4.2.22.Final")
 }
 
 kotlin {
