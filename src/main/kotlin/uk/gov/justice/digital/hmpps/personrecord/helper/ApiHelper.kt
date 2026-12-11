@@ -36,4 +36,14 @@ object ApiHelper {
       .header("Authorization", "Bearer #{sharedToken}")
       .check(status().shouldBe(200)),
   )
+
+  val getPrisonImage: ChainBuilder = exec(
+    http("GET Prison image")
+      .get(AppConfig.uriGetPrisonImage)
+      .header("Authorization", "Bearer #{sharedToken}")
+      .header("Accept", "image/jpeg")
+      .check(
+        status().`in`(200, 404),
+      ),
+  )
 }

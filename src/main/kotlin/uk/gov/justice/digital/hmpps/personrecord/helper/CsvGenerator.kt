@@ -26,7 +26,14 @@ object CsvGenerator {
       val crnAddressPairs = runPairQuery(conn, CRN_ADDRESS_QUERY)
       val rowCount = minOf(columns.minOf { it.size }, crnAddressPairs.size)
       val rows = (0 until rowCount).map { i ->
-        listOf(columns[0][i], columns[1][i], columns[2][i], crnAddressPairs[i].first, crnAddressPairs[i].second)
+        listOf(
+          columns[0][i],
+          columns[1][i],
+          columns[2][i],
+          crnAddressPairs[i].first,
+          crnAddressPairs[i].second,
+          columns[0][i],
+        )
       }
       writeCsv(rows, outFile)
     }
@@ -55,7 +62,7 @@ object CsvGenerator {
 
   fun writeCsv(rows: List<List<String>>, file: String) {
     FileWriter(file).use { w ->
-      w.append("prison_number,crn,defendant_id,address_crn,cpr_address_id\n")
+      w.append("prison_number,crn,defendant_id,address_crn,cpr_address_id,image_prison_number\n")
       rows.forEach { w.append(it.joinToString(",")).append("\n") }
     }
   }
