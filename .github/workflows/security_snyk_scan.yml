@@ -18,7 +18,9 @@ jobs:
       subproject: ''
       severity: 'HIGH,CRITICAL'
       scan_type: 'fs' # or 'image'
-      location: '.'
+      # Work around shared-action gradlew path handling for root Gradle projects.
+      # `.github/..` resolves to repo root but preserves a slash in derived paths.
+      location: '.github/..'
       slack_include_summary: true
       snyk_policy_path: '' # Optional path to a custom Snyk policy file
     secrets:
