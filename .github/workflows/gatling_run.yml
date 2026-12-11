@@ -80,24 +80,24 @@ jobs:
         env:
           CLIENT_ID: ${{ secrets.GATLING_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.GATLING_CLIENT_SECRET }}
+          INPUT_PRISON_NUMBER: ${{ github.event.inputs.getPrisonNumber }}
+          INPUT_CRN_NUMBER: ${{ github.event.inputs.getCrnNumber }}
+          INPUT_DEFENDANT_ID: ${{ github.event.inputs.getDefendantId }}
+          INPUT_CRN_ADDRESS: ${{ github.event.inputs.getCrnAddress }}
+          INPUT_PRISON_IMAGE: ${{ github.event.inputs.getPrisonImage }}
+          INPUT_ENV_NAME: ${{ github.event.inputs.envName }}
+          INPUT_DURATION: ${{ github.event.inputs.duration }}
+          INPUT_RAMP_UP_DURATION: ${{ github.event.inputs.rampUpDuration }}
         run: |
          
-          PRISON_NUMBER="${{ github.event.inputs.getPrisonNumber }}"
-          PRISON_NUMBER="${PRISON_NUMBER:-15}"
-          CRN_NUMBER="${{ github.event.inputs.getCrnNumber }}"
-          CRN_NUMBER="${CRN_NUMBER:-1}"
-          DEFENDANT_ID="${{ github.event.inputs.getDefendantId }}"
-          DEFENDANT_ID="${DEFENDANT_ID:-1}"
-          CRN_ADDRESS="${{ github.event.inputs.getCrnAddress }}"
-          CRN_ADDRESS="${CRN_ADDRESS:-1}"
-          PRISON_IMAGE="${{ github.event.inputs.getPrisonImage }}"
-          PRISON_IMAGE="${PRISON_IMAGE:-1}"
-          ENV="${{ github.event.inputs.envName }}"
-          ENV="${ENV:-dev}"
-          DURATION="${{ github.event.inputs.duration }}"
-          DURATION="${DURATION:-360}"
-          RAMP_UP_DURATION="${{ github.event.inputs.rampUpDuration }}"
-          RAMP_UP_DURATION="${RAMP_UP_DURATION:-30}"
+          PRISON_NUMBER="${INPUT_PRISON_NUMBER:-15}"
+          CRN_NUMBER="${INPUT_CRN_NUMBER:-1}"
+          DEFENDANT_ID="${INPUT_DEFENDANT_ID:-1}"
+          CRN_ADDRESS="${INPUT_CRN_ADDRESS:-1}"
+          PRISON_IMAGE="${INPUT_PRISON_IMAGE:-1}"
+          ENV="${INPUT_ENV_NAME:-dev}"
+          DURATION="${INPUT_DURATION:-360}"
+          RAMP_UP_DURATION="${INPUT_RAMP_UP_DURATION:-30}"
           set -eo pipefail
           
           CLIENT_ID="${CLIENT_ID}" \
