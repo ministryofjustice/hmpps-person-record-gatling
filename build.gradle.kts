@@ -1,11 +1,11 @@
 import org.gradle.internal.classpath.Instrumented.systemProperty
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
   kotlin("jvm") version "2.5.0"
   id("io.gatling.gradle") version "3.16.1"
   id("application")
-  id("org.owasp.dependencycheck") version "13.0.0"
+  id("org.owasp.dependencycheck") version "13.1.0"
 }
 
 repositories {
