@@ -1,7 +1,7 @@
 import org.gradle.internal.classpath.Instrumented.systemProperty
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
   kotlin("jvm") version "2.5.0"
   id("io.gatling.gradle") version "3.16.1"
   id("application")
