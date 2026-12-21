@@ -8,6 +8,10 @@ plugins {
   id("org.owasp.dependencycheck") version "13.1.0"
 }
 
+// CVE-2026-142546: remove once the hmpps-gradle-spring-boot plugin manages fixed Jackson versions
+extra["jackson-2-bom.version"] = "2.21.10"
+extra["jackson-bom.version"] = "3.1.10"
+
 repositories {
   mavenCentral()
 }
