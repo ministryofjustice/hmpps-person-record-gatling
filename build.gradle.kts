@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-  val logbackVersion = "1.6.8"
+  val logbackVersion = "1.6.10"
 
   gatling("org.postgresql:postgresql:42.7.15")
   implementation("io.gatling.highcharts:gatling-charts-highcharts:3.16.1")
