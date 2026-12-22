@@ -65,6 +65,7 @@ tasks.register<Exec>("gatlingRunCi") {
   val getPrisonNumber = System.getProperty("getPrisonNumber") ?: "15"
   val getCrnNumber = System.getProperty("getCrnNumber") ?: "1"
   val getDefendantId = System.getProperty("getDefendantId") ?: "1"
+  val getPrisonImage = System.getProperty("getPrisonImage") ?: "1"
   val env = System.getProperty("env") ?: "dev"
   val duration = System.getProperty("duration") ?: "360"
   val rampUpDuration = System.getProperty("rampUpDuration") ?: "30"
@@ -77,6 +78,7 @@ tasks.register<Exec>("gatlingRunCi") {
     "-DgetPrisonNumber=$getPrisonNumber",
     "-DgetCrnNumber=$getCrnNumber",
     "-DgetDefendantId=$getDefendantId",
+    "-DgetPrisonImage=$getPrisonImage",
     "-Denv=$env",
     "-Dduration=$duration",
     "-DrampUpDuration=$rampUpDuration",
@@ -86,6 +88,7 @@ gatling {
   systemProperty("getPrisonNumber", System.getProperty("getPrisonNumber") ?: "15")
   systemProperty("getCrnNumber", System.getProperty("getCrnNumber") ?: "1")
   systemProperty("getDefendantId", System.getProperty("getDefendantId") ?: "1")
+  systemProperty("getPrisonImage", System.getProperty("getPrisonImage") ?: "1")
   systemProperty("env", System.getProperty("env") ?: "dev")
   systemProperty("duration", System.getProperty("duration") ?: "360")
   systemProperty("rampUpDuration", System.getProperty("rampUpDuration") ?: "30")
