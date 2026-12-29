@@ -17,6 +17,7 @@ dependencies {
 
   gatling("org.postgresql:postgresql:42.7.15")
   implementation("io.gatling.highcharts:gatling-charts-highcharts:3.17.0")
+  implementation("io.pebbletemplates:pebble:4.2.2")
   implementation("ch.qos.logback:logback-classic:$logbackVersion")
   implementation("ch.qos.logback:logback-core:$logbackVersion")
   implementation("io.netty:netty-codec-http2:4.2.22.Final")
