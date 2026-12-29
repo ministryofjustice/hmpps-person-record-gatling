@@ -24,6 +24,20 @@ class CorePersonRecordSimulation : Simulation() {
   private var crnAddress = listFeeder(
     allData.map { mapOf("address_crn" to it["address_crn"], "cpr_address_id" to it["cpr_address_id"]) },
   ).circular()
+  private var prisonImage = listFeeder(
+    allData.flatMap { row ->
+      val imagePrisonNumber = row["image_prison_number"] as? String
+      require(!imagePrisonNumber.isNullOrBlank()) {
+        "Each image test-data row must contain image_prison_number"
+      }
+      listOf(false, true).map { fullSizeImage ->
+        mapOf(
+          "image_prison_number" to imagePrisonNumber,
+          "full_size_image" to fullSizeImage,
+        )
+      }
+    }.also { require(it.isNotEmpty()) { "No prison image test data is available" } },
+  ).circular()
 
   private val httpProtocol = http.baseUrl(AppConfig.baseUrl)
     .acceptHeader("application/json").shareConnections()
@@ -58,12 +72,19 @@ class CorePersonRecordSimulation : Simulation() {
       .exec { session -> session.set("sharedToken", TokenManager.getToken()) }
       .exec(ApiHelper.getCrnAddresses)
 
+  private val scnPrisonImage =
+    scenario("prisonImage")
+      .feed(prisonImage)
+      .exec { session -> session.set("sharedToken", TokenManager.getToken()) }
+      .exec(ApiHelper.getPrisonImage)
+
   init {
     val populations = mutableListOf<PopulationBuilder>()
     populations.add(scnPrisonNumber.injectOpen(rampThenHold(AppConfig.getPrisonNumberUsers.toDouble())))
     populations.add(scnCrn.injectOpen(rampThenHold(AppConfig.getCrnUsers.toDouble())))
     populations.add(scnDefendantId.injectOpen(rampThenHold(AppConfig.getDefendantIdUsers.toDouble())))
     populations.add(scnCrnAddress.injectOpen(rampThenHold(AppConfig.getCrnAddressUsers.toDouble())))
+    populations.add(scnPrisonImage.injectOpen(rampThenHold(AppConfig.getPrisonImageUsers.toDouble())))
     setUp(*populations.toTypedArray())
       .protocols(httpProtocol)
       .maxDuration(Duration.ofSeconds(AppConfig.rampUpDuration + AppConfig.duration))

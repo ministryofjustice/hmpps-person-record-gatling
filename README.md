@@ -23,6 +23,11 @@ This project uses [Gradle](https://gradle.org) (via the `./gradlew` wrapper scri
 - Feed the data and add the scenario in `CorePersonRecordSimulation` file
 - Inject the scenario inside **init** block in `CorePersonRecordSimulation` file
 
+The prison-image scenario reads `image_prison_number` values from `data.csv` and runs both
+thumbnail and full-size requests. Populate that column with prison numbers confirmed to have
+image data in DEV before running the scenario. Its target rate is controlled with
+`-DgetPrisonImage=` (or the matching workflow input).
+
 
 ### Setting up load
 - Users are injected during runtime from workflow
